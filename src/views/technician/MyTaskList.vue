@@ -43,9 +43,9 @@
       <el-table-column label="操作" width="130" fixed="right">
         <template #default="{ row }">
           <el-button v-if="row.status === 'accepted'" type="warning" size="small"
-                     @click="handleStart(row)">开始维修</el-button>
+                     @click.stop="handleStart(row)">开始维修</el-button>
           <el-button v-else-if="row.status === 'repairing'" type="success" size="small"
-                     @click="handleComplete(row)">完成维修</el-button>
+                     @click.stop="handleComplete(row)">完成维修</el-button>
           <span v-else style="color: #999; font-size: 12px">已完成</span>
         </template>
       </el-table-column>
@@ -111,9 +111,9 @@ const loadList = async () => {
 const handleStart = async (row) => {
   try {
     await ElMessageBox.confirm(
-      `确认开始维修工单 ${row.orderNo}？`,
-      '开始维修',
-      { confirmButtonText: '确认', cancelButtonText: '取消', type: 'info' }
+        `确认开始维修工单 ${row.orderNo}？`,
+        '开始维修',
+        { confirmButtonText: '确认', cancelButtonText: '取消', type: 'info' }
     )
   } catch {
     return
@@ -135,9 +135,9 @@ const handleStart = async (row) => {
 const handleComplete = async (row) => {
   try {
     await ElMessageBox.confirm(
-      `确认完成工单 ${row.orderNo} 的维修？`,
-      '完成维修',
-      { confirmButtonText: '确认', cancelButtonText: '取消', type: 'success' }
+        `确认完成工单 ${row.orderNo} 的维修？`,
+        '完成维修',
+        { confirmButtonText: '确认', cancelButtonText: '取消', type: 'success' }
     )
   } catch {
     return
